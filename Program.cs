@@ -1,11 +1,15 @@
 using Microsoft.EntityFrameworkCore;
 using MyPortal.Data;
+using MyPortal.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// ADO.NET product service
+builder.Services.AddScoped<IProductService, AdoNetProductService>();
 
 builder.Services.AddControllersWithViews();
 
