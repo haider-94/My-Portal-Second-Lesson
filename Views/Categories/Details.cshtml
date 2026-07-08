@@ -1,0 +1,18 @@
+@model MyPortal.Models.Category
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h2>Category Details</h2>
+
+<dl class="row">
+    <dt class="col-sm-2">@Html.DisplayNameFor(m => m.Name)</dt>
+    <dd class="col-sm-10">@Html.DisplayFor(m => m.Name)</dd>
+
+    <dt class="col-sm-2">@Html.DisplayNameFor(m => m.Description)</dt>
+    <dd class="col-sm-10">@Html.DisplayFor(m => m.Description)</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>
