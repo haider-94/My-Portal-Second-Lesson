@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MyPortal.Data;
@@ -5,6 +6,7 @@ using MyPortal.Models;
 
 namespace MyPortal.Controllers;
 
+[Authorize]
 public class CategoriesController : Controller
 {
     private readonly AppDbContext _context;

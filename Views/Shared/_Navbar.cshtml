@@ -1,0 +1,74 @@
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject IAuthorizationService Authorization
+
+@{
+    // 7.3 - check a custom policy in the view
+    var canAccessReports = (await Authorization.AuthorizeAsync(User, "RequireAdminOrManager")).Succeeded;
+}
+
+<ul class="navbar-nav flex-grow-1">
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Home</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-controller="ProductsAdo" asp-action="Index">Products (ADO)</a>
+    </li>
+
+    @* Any logged-in user can see Categories *@
+    @if (User.Identity?.IsAuthenticated ?? false)
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Categories" asp-action="Index">Categories</a>
+        </li>
+    }
+
+    @* 7.1 - only Admins see the Products management + user management links *@
+    @if (User.IsInRole("Admin"))
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Products" asp-action="Index">Products (Admin)</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Users" asp-action="Index">Manage Users</a>
+        </li>
+    }
+
+    @* 7.3 - only users satisfying the policy see Sensitive Data *@
+    @if (canAccessReports)
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Home" asp-action="SensitiveData">Sensitive Data</a>
+        </li>
+    }
+
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    </li>
+</ul>
+
+<ul class="navbar-nav">
+    @* 7.2 - check authentication status *@
+    @if (User.Identity?.IsAuthenticated ?? false)
+    {
+        <li class="nav-item">
+            <span class="nav-link text-dark">Welcome @User.Identity.Name!</span>
+        </li>
+        <li class="nav-item">
+            <form asp-controller="Account" asp-action="Logout" method="post" class="form-inline">
+                <button type="submit" class="nav-link btn btn-link text-dark">Logout</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Register</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Login</a>
+        </li>
+    }
+</ul>

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MyPortal.Data;
@@ -5,6 +6,7 @@ using MyPortal.Models;
 
 namespace MyPortal.Controllers;
 
+[Authorize(Roles = "Admin")]
 public class ProductsController : Controller
 {
     private readonly AppDbContext _context;

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MyPortal.Models;
 
@@ -12,6 +13,13 @@ public class HomeController : Controller
     }
 
     public IActionResult Privacy()
+    {
+        return View();
+    }
+
+    // Only users satisfying the "RequireAdminOrManager" policy can reach this.
+    [Authorize(Policy = "RequireAdminOrManager")]
+    public IActionResult SensitiveData()
     {
         return View();
     }
